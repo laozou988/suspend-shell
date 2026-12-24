@@ -410,13 +410,6 @@ class OverlayService : Service() {
         }
         // 获客码（渠道暗号）：随落库产物下发，置顶独立一行，可单独复制码值
         if (data.channelCode.isNotEmpty()) {
-            val codeTv = TextView(this)
-            codeTv.text = "获客码：${data.channelCode}"
-            codeTv.setTextColor(0xFF1B6EF3.toInt())
-            codeTv.textSize = 15f
-            codeTv.setTypeface(codeTv.typeface, Typeface.BOLD)
-            codeTv.setPadding(0, 8, 0, 6)
-            container.addView(codeTv, rowParams)
             val codeRow = inflater.inflate(R.layout.overlay_item, container, false)
             codeRow.findViewById<TextView>(R.id.tvItemText).text = data.channelCode
             codeRow.findViewById<TextView>(R.id.btnItemCopy).setOnClickListener {
