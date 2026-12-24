@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvTabTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingLeft="2dp"
+        android:paddingTop="9dp"
+        android:paddingRight="2dp"
+        android:paddingBottom="8dp"
+        android:text="朋友圈"
+        android:textColor="#6B7A90"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <View
+        android:id="@+id/vTabIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#1B6EF3" />
+</LinearLayout>
