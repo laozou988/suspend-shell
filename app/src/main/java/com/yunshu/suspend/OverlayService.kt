@@ -117,7 +117,7 @@ class OverlayService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("云枢悬浮屏运行中")
+            .setContentTitle("智小策悬浮屏运行中")
             .setContentText("点按返回设置")
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .setContentIntent(pi)
@@ -255,7 +255,6 @@ class OverlayService : Service() {
     // ===== 远程取数 / 渲染 =====
     private fun loadContent() {
         pendingCall?.cancel()
-        tvPanelTitle?.text = "加载中…"
         val tenantId = IdentityStore.tenantId(this)
         val mainCardNo = IdentityStore.mainCardNo(this)
         if (tenantId.isEmpty() || mainCardNo.isEmpty()) {
@@ -288,7 +287,6 @@ class OverlayService : Service() {
     }
 
     private fun showUnready() {
-        tvPanelTitle?.text = "生成结果示例"
         render(
             ContentData(
                 IdentityStore.tenantId(this),
@@ -341,7 +339,6 @@ class OverlayService : Service() {
 
     private fun render(data: ContentData) {
         currentData = data
-        tvPanelTitle?.text = data.title.ifEmpty { "生成结果" }
         val idx = tabIndexOfProduct(data.productType)
         activeTab = if (idx >= 0) idx else 0
         updateTabs()
@@ -401,6 +398,16 @@ class OverlayService : Service() {
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
+        // 产物标题：展示在内容区顶部；标题栏固定为品牌名「智小策悬浮屏」
+        if (data.title.isNotEmpty()) {
+            val titleTv = TextView(this)
+            titleTv.text = data.title
+            titleTv.setTextColor(0xFF132A4A.toInt())
+            titleTv.textSize = 16f
+            titleTv.setTypeface(titleTv.typeface, Typeface.BOLD)
+            titleTv.setPadding(0, 8, 0, 4)
+            container.addView(titleTv, rowParams)
+        }
         // 获客码（渠道暗号）：随落库产物下发，置顶独立一行，可单独复制码值
         if (data.channelCode.isNotEmpty()) {
             val codeTv = TextView(this)

@@ -24,7 +24,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="生成结果"
+            android:text="智小策悬浮屏"
             android:textColor="#132A4A"
             android:textSize="16sp"
             android:textStyle="bold" />
